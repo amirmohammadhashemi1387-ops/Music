@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#05060d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Music Drive — Cyberpunk Race to Your Music</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Vazirmatn:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+    // keep --app-h in sync with the *visual* viewport (standalone PWAs report window heights
+    // that can include the status / gesture bars, which is what cropped the app top and bottom)
+    (function () {
+      var vv = window.visualViewport;
+      function fit() {
+        var h = vv ? vv.height : window.innerHeight;
+        document.documentElement.style.setProperty("--app-h", h + "px");
+        document.documentElement.style.setProperty("--app-top", (vv ? vv.offsetTop : 0) + "px");
+      }
+      fit();
+      window.addEventListener("resize", fit);
+      window.addEventListener("orientationchange", function () { setTimeout(fit, 120); });
+      if (vv) {
+        vv.addEventListener("resize", fit);
+        vv.addEventListener("scroll", fit);
+      }
+      document.addEventListener("fullscreenchange", fit);
+    })();
+  </script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
